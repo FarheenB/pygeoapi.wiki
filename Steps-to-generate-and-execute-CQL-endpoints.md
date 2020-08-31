@@ -99,4 +99,4 @@ and keeping the default values of all the other parameters.
 
 
 
-For more examples on different types of CQL filter expressions and responses follow to the page **[Examples-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)**
+_**For more examples on different types of CQL filter expressions and responses follow to the page**_ **[Examples-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)**
