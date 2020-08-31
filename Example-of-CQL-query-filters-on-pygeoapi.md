@@ -80,7 +80,7 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 
 Due to the implementation of CQL extension on pygeoapi, all the simple comparison operations are now supported on any number of feature collections.
 
-** _Comparison operators:_ <, >, <=, >=, =, <>**
+_Comparison operators:_ **<, >, <=, >=, =, <>**
 
 
 * To select a range of values the BETWEEN operator can be used like **id BETWEEN 20 AND 25**
