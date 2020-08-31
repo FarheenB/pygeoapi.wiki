@@ -25,7 +25,7 @@ _**For the following API requests the default value of limit is 10, startindex i
 
 Let’s get started with the simple examples. In CQL comparisons are expressed using plain text. 
 
-* The filter **stn_id >= 35** will filter the observations that have stn_id value greater than or equals to 35:
+* The filter **stn_id >= 35** will filter the observations that have **stn_id** value greater than or equals to 35:
 
 #### Requested API:
 
@@ -36,7 +36,7 @@ Let’s get started with the simple examples. In CQL comparisons are expressed u
 ![e](https://user-images.githubusercontent.com/59408650/91673743-327bab80-eb53-11ea-8259-e8e2a773c5ef.PNG)
 
 
-* The filter **stn_id <= 604** will select observations that have stn_id less than or equals than 604:
+* The filter **stn_id <= 604** will select observations that have **stn_id** less than or equals than 604:
 
 #### Requested API:
 
@@ -47,7 +47,7 @@ Let’s get started with the simple examples. In CQL comparisons are expressed u
 ![le](https://user-images.githubusercontent.com/59408650/91673679-e0d32100-eb52-11ea-9d32-4a5a57701ca5.png)
 
 
-* If you want to look for **Lake Baikal** on the map, than the filter **name='Lake Baikal'** will fetch the details of Lake Baikal and display its location on the world's map. 
+* If we want to look for Lake Baikal on the map, then the filter **name='Lake Baikal'** will fetch its details and display its location on the world's map. 
 
 The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 
@@ -60,7 +60,7 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 ![lakebaikal](https://user-images.githubusercontent.com/59408650/91674050-bb471700-eb54-11ea-9bc6-7f4d9f9f8ca9.PNG)
 
 
-* To filter lakes whose id is not equals to 0, than the filter **id<>0** will reponse with all the lake features except the one with id=0.
+* To filter lakes whose **id** is not equals to 0, than the filter **id<>0** will reponse with all the lake features except the one with id=0.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=100&filter=id<>0](http://localhost:5000/collections/lakes/items?limit=100&filter=id<>0)
@@ -92,7 +92,7 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 ![between](https://user-images.githubusercontent.com/59408650/91675654-bbe2ac00-eb5a-11ea-921a-ee838c7f46ab.png)
 
 
-* If needed to filter out lake features with no `admin` then **admin IS NULL** will response with required lakes.
+* If needed to filter out lake features with no **admin** then **admin IS NULL** will response with required lakes.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL](http://localhost:5000/collections/lakes/items?limit=1000&filter=admin%20IS%20NULL)
@@ -113,7 +113,7 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 ![not_like](https://user-images.githubusercontent.com/59408650/91676088-4a0b6200-eb5c-11ea-878c-4a6a60062d5d.png)
 
 
-* Suppose we want to find all lakes whose name contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: **name ILIKE '%great%'**
+* Suppose we want to find all lakes whose **name** contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: **name ILIKE '%great%'**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%"](http://localhost:5000/collections/lakes/items?f=html&filter=name%20ILIKE%20%22%great%%22)
@@ -128,7 +128,7 @@ The CQL extension on pygeoapi supports all the above specified formats for compa
 
 ## List comparisons
 
-* If we want to extract only specific lakes whose name is in a given list, then we can use the IN operator specifying an attribute name as in **name IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')**
+* If we want to extract only specific lakes whose **name **is in a given list, then we can use the IN operator specifying an attribute name as in **name IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=1000&filter=name IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')](http://localhost:5000/collections/lakes/items?limit=1000&filter=name%20IN%20(%27Lake%20Baikal%27,%27Lake%20Huron%27,%27Lake%20Onega%27,%27Lake%20Victoria%27))
@@ -154,7 +154,7 @@ The CQL extension on pygeoapi is eligible to support filters that are a combinat
 
 _The logical operators are:_ **AND, OR**
 
-* To extract all the lakes whose id is less than 5 and name starts with 'Lake' then the combination of two filters can be formed as **id<5 AND name LIKE "Lake%"**
+* To extract all the lakes whose **id** is less than 5 and **name** starts with 'Lake' then the combination of two filters can be formed as **id<5 AND name LIKE "Lake%"**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=100&filter=id<5 AND name LIKE "Lake%"](http://localhost:5000/collections/lakes/items?limit=100&filter=id%3C5%20AND%20name%20LIKE%20%22Lake%%22)
@@ -163,7 +163,7 @@ _The logical operators are:_ **AND, OR**
 ![and](https://user-images.githubusercontent.com/59408650/91678987-a1adcb80-eb64-11ea-9354-3ce2ff1fc415.png)
 
 
-* Furthermore, if a lake has an admin and its id is greater than 5 or its name contains 'lake' string irrespective of letter case, then the complex CQL filter query will be like: **admin IS NOT NULL AND id>5 OR name ILIKE "%lake%**
+* Furthermore, if a lake has an **admin** and its **id** is greater than 5 or its **name** contains 'lake' string irrespective of letter case, then the complex CQL filter query will be like: **admin IS NOT NULL AND id>5 OR name ILIKE "%lake%**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=100&filter=admin IS NOT NULL AND id>5 OR name ILIKE "%lake%"](http://localhost:5000/collections/lakes/items?limit=100&filter=admin%20IS%20NOT%20NULL%20AND%20id%3E5%20OR%20name%20ILIKE%20%22%lake%%22)
@@ -210,7 +210,7 @@ _The logical operators are:_ **AND, OR**
 ![within](https://user-images.githubusercontent.com/59408650/91680925-82b23800-eb6a-11ea-87c4-d09ea85c56d3.PNG)
 
 
-* To filter all the lakes that lies beyond 10000 meters from a location (-85 75) but its id should be between 15 and 25. Then the query filter can be **BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+* To filter all the lakes that lies beyond 10000 meters from a location (-85 75) but its **id** should be between 15 and 25. Then the query filter can be **BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
@@ -219,7 +219,7 @@ _The logical operators are:_ **AND, OR**
 ![beyond](https://user-images.githubusercontent.com/59408650/91681218-56e38200-eb6b-11ea-9151-f1d304e889ef.png)
 
 
-* But if to filter all the lakes that lies within 10000 meters from a location (-85 75) but its id should be between 15 and 25. Then the query filter can be **DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+* But if to filter all the lakes that lies within 10000 meters from a location (-85 75) but its **id** should be between 15 and 25. Then the query filter can be **DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
