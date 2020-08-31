@@ -163,7 +163,7 @@ _The logical operators are:_ **AND, OR**
 ![and](https://user-images.githubusercontent.com/59408650/91678987-a1adcb80-eb64-11ea-9354-3ce2ff1fc415.png)
 
 
-* Furthermore, if a lake has an admin and its id is greater than 5 or its name contains 'lake' string irrespective of letter case, then the complex CQL filter query will be like: **admin IS NOT NULL AND id>5 OR name ILIKE "%lake% **
+* Furthermore, if a lake has an admin and its id is greater than 5 or its name contains 'lake' string irrespective of letter case, then the complex CQL filter query will be like: **admin IS NOT NULL AND id>5 OR name ILIKE "%lake%**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=100&filter=admin IS NOT NULL AND id>5 OR name ILIKE "%lake%"](http://localhost:5000/collections/lakes/items?limit=100&filter=admin%20IS%20NOT%20NULL%20AND%20id%3E5%20OR%20name%20ILIKE%20%22%lake%%22)
@@ -186,7 +186,7 @@ _The logical operators are:_ **AND, OR**
 * Conversely, we can select the states that do not intersect the bounding box with the filter: **DISJOINT(the_geom, POLYGON((-90 40, -90 45, -60 45, -60 40, -90 40)))**
 
 #### Requested API:
-[http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom, POLYGON((-90 40, -90 45, -60 45, -60 40, -90 40))](http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom,%20POLYGON((-90%2040,%20-90%2045,%20-60%2045,%20-60%2040,%20-90%2040)))
+[http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom, POLYGON((-90 40, -90 45, -60 45, -60 40, -90 40))](http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom,%20POLYGON((-90%2040,%20-90%2045,%20-60%2045,%20-60%2040,%20-90%2040))))
 
 #### Response:
 ![disjoint](https://user-images.githubusercontent.com/59408650/91679744-c7d46b00-eb66-11ea-9cc9-edb7fdccd3e4.png)
