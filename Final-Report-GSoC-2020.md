@@ -6,8 +6,8 @@
 ## Google Summer of Code 2020
 
 * Author - [Farheen Bano](https://wiki.osgeo.org/wiki/User:FarheenBano)
-* Mentor 1 - [https://wiki.osgeo.org/wiki/User:Francbartoli Francesco Bartoli]
-* Mentor 2 - [https://wiki.osgeo.org/wiki/User:Jjesus Jorge Samuel Mendes de Jesus]
+* Mentor 1 - [Francesco Bartoli](https://wiki.osgeo.org/wiki/User:Francbartoli)
+* Mentor 2 - [Jorge Samuel Mendes de Jesus](https://wiki.osgeo.org/wiki/User:Jjesus)
 * Organization - [OSGeo,](https://www.osgeo.org/) [pygeoapi](https://pygeoapi.io/)pygeoapi
 
 
@@ -79,10 +79,3 @@ _(Pull request waiting to be merged)_
 #### RTD documentation of CQL extension: [RTD on CQL filters](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html pygeoapi)
 
 #### All links related to the project [Git Wiki](https://github.com/FarheenB/pygeoapi/wiki/GSoC-2020-CQL-implementation-on-pygeoapi)
-
-
-
-
-
-
-
