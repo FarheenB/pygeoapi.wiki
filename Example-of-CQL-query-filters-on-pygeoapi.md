@@ -9,7 +9,7 @@ The collections used for project demonstration are observatories and lakes featu
 The attribute tables of lakes and obs can be seen here:
 
 obs.csv
-![](https://drive.google.com/file/d/1bBRohtQqgf00-pQu3a1cTMDb5GZbMMNs/view?usp=sharing)
+![obs](https://user-images.githubusercontent.com/59408650/91673197-9781d200-eb50-11ea-883a-4818a6a32214.PNG)
 
 lakes.geojson
 ![](https://drive.google.com/file/d/1IwKwPy7xs0_u8l3mIn9gPg-cA4Mmp724/view?usp=sharing)
