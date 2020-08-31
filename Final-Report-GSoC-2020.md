@@ -28,12 +28,7 @@ On developing CQL feature filter implementation with JSON encoding, any combinat
 
 # pygeoapi before GSoC 2020
 
-* The pygeoapi package integrates Flask as a web framework for defining the API routes/endpoints and WSGI support. Web Server Gateway Interface (WSGI) is a standard for forwarding requests to web applications written in Python language. pygeoapi supports structured metadata about a deployed instance, and is also capable of presenting feature data as structured data. 
-* Before the implementation CQL on pygeoapi, the architecture of pygeoapi was as follows:
-
-![prest_state](https://user-images.githubusercontent.com/59408650/91729258-e74cb180-ebc1-11ea-807d-1c67594f8914.png)
-
-* The REST structure and payload are defined using yaml file structures
+* The pygeoapi package integrates Flask as a web framework for defining the API routes/endpoints and WSGI support. Web Server Gateway Interface (WSGI) is a standard for forwarding requests to web applications written in Python language. pygeoapi supports structured metadata about a deployed instance, and is also capable of presenting feature data as structured data. * The REST structure and payload are defined using yaml file structures
 * The API is accessible at /openapi endpoint.
 * The API page has REST description but also integrated clients that can be used to send requests to the REST endpoints and see the response provided.
 * Each dataset is represented as a REST endpoint under collections.
