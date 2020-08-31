@@ -4,7 +4,7 @@
 
 ## [Steps to generate and execute CQL endpoints](https://github.com/FarheenB/pygeoapi/wiki/Steps-to-generate-and-execute-CQL-endpoints)
 
-## [Code Repository](https://github.com/FarheenB/pygeoapi)
+## [Code Repository](https://github.com/FarheenB/pygeoapi/tree/openapi-cql-extension)
 
 ## [OSGeo Wiki page](https://wiki.osgeo.org/wiki/GSoC_2020_CQL_filter_implementation_on_pygeoapi)
 
