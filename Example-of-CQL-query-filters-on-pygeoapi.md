@@ -104,7 +104,7 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 ## String comparisons
 
 
-* In one of the above example we have already seen that comparison operators also support text values. For instance, to select only Lake Baikal, the filter was name='Lake Baikal'. But more general text/string comparisons can be made using the LIKE operator. name **NOT LIKE '%Lake%'** will extract all lakes that does not have 'Lake' anywhere in their name.
+* In one of the above example we have already seen that comparison operators also support text values. For instance, to select only Lake Baikal, the filter was name='Lake Baikal'. But more general text/string comparisons can be made using the LIKE operator. **name NOT LIKE '%Lake%'** will extract all lakes that does not have 'Lake' anywhere in their name.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%'](http://localhost:5000/collections/lakes/items?f=html&filter=name%20NOT%20LIKE%20%27%Lake%%27)
@@ -219,9 +219,22 @@ _The logical operators are:_ **AND, OR**
 ![beyond](https://user-images.githubusercontent.com/59408650/91681218-56e38200-eb6b-11ea-9151-f1d304e889ef.png)
 
 
+* But if to filter all the lakes that lies within 10000 meters from a POINT(-85 75) but its id should be between 15 and 25. Then the query filter can be **DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
+
+#### Response:
+![dwithin](https://user-images.githubusercontent.com/59408650/91681557-631c0f00-eb6c-11ea-81b8-dd1631182ab5.png)
+
+_**No such lakes found_
+
 _The full list of geometric predicates are:_ **EQUALS, DISJOINT, INTERSECTS, TOUCHES, CROSSES, WITHIN, CONTAINS, OVERLAPS, RELATE, DWITHIN, BEYOND**
  
 The CQL extension on pygeoapi supports all the above geometric predicates to perform spatial filters on any feature collection.
+
+
+## Temporal filters
 
 
 
