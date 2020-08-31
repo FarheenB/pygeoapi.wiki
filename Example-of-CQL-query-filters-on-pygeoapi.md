@@ -86,7 +86,7 @@ Due to the implementation of CQL extension on pygeoapi, all the simple compariso
 * To select a range of values the BETWEEN operator can be used like **id BETWEEN 20 AND 25**
 
 #### Requested API:
-[http://localhost:5000/collections/lakes/items?limit=100&filter=http://localhost:5000/collections/lakes/items?limit=100&filter=id BETWEEN 20 AND 25](http://localhost:5000/collections/lakes/items?limit=100&filter=http://localhost:5000/collections/lakes/items?limit=100&filter=id BETWEEN 20 AND 25)
+[http://localhost:5000/collections/lakes/items?limit=100&filter=id BETWEEN 20 AND 25](http://localhost:5000/collections/lakes/items?limit=100&filter=id%20BETWEEN%2020%20AND%2025)
 
 #### Response:
 ![between](https://user-images.githubusercontent.com/59408650/91675654-bbe2ac00-eb5a-11ea-921a-ee838c7f46ab.png)
@@ -95,7 +95,7 @@ Due to the implementation of CQL extension on pygeoapi, all the simple compariso
 * If needed to filter out lake features with no `admin` then admin IS NULL will response with required lakes.
 
 #### Requested API:
-[http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL](http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL)
+[http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL](http://localhost:5000/collections/lakes/items?limit=1000&filter=admin%20IS%20NULL)
 
 #### Response:
 ![is_null](https://user-images.githubusercontent.com/59408650/91675868-87232480-eb5b-11ea-8d42-8a7e930712d0.png)
@@ -107,7 +107,7 @@ Due to the implementation of CQL extension on pygeoapi, all the simple compariso
 * In one of the above example we have already seen that comparison operators also support text values. For instance, to select only Lake Baikal, the filter was name='Lake Baikal'. But more general text/string comparisons can be made using the LIKE operator. name **NOT LIKE '%Lake%'** will extract all lakes that does not have 'Lake' anywhere in their name.
 
 #### Requested API:
-[http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%'](http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%')
+[http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%'](http://localhost:5000/collections/lakes/items?f=html&filter=name%20NOT%20LIKE%20%27%Lake%%27)
 
 #### Response:
 ![not_like](https://user-images.githubusercontent.com/59408650/91676088-4a0b6200-eb5c-11ea-878c-4a6a60062d5d.png)
@@ -116,7 +116,7 @@ Due to the implementation of CQL extension on pygeoapi, all the simple compariso
 * Suppose we want to find all lakes whose name contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: name ILIKE '%great%'
 
 #### Requested API:
-[http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%"](http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%")
+[http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%"](http://localhost:5000/collections/lakes/items?f=html&filter=name%20ILIKE%20%22%great%%22)
 
 #### Response:
 ![ilike](https://user-images.githubusercontent.com/59408650/91676256-dae23d80-eb5c-11ea-85ca-de8f19e51de5.png)
