@@ -236,5 +236,38 @@ The CQL extension on pygeoapi supports all the above geometric predicates to per
 
 ## Temporal filters
 
+* Get all the features whose time value is before a point in time such as **datetime BEFORE 2001-10-30T14:24:54Z**
 
+#### Requested API:
+[http://localhost:5000/collections/obs/items?f=html&filter=datetime BEFORE 2001-10-30T14:24:54Z](http://localhost:5000/collections/obs/items?f=html&filter=datetime%20BEFORE%202001-10-30T14:24:54Z)
+
+#### Response:
+![before](https://user-images.githubusercontent.com/59408650/91684167-44217b00-eb74-11ea-97fa-61f7cfa5657e.PNG)
+
+
+* Get all the features whose time value is during a time period such as **datetime DURING 2003-01-01T00:00:00Z/2005-01-01T00:00:00Z**
+
+#### Requested API:
+[http://localhost:5000/collections/obs/items?f=html&filter=datetime DURING 2003-01-01T00:00:00Z/2005-01-01T00:00:00Z](http://localhost:5000/collections/obs/items?f=html&filter=datetime%20DURING%202003-01-01T00:00:00Z/2005-01-01T00:00:00Z)
+
+#### Response:
+![during](https://user-images.githubusercontent.com/59408650/91684486-56e87f80-eb75-11ea-9d1a-bb924a5171f7.png)
+
+
+* Get all the features whose time value is after a point in time such as **datetime AFTER 2001-10-30T14:24:54Z**
+
+#### Requested API:
+[http://localhost:5000/collections/obs/items?f=html&filter=datetime AFTER 2001-10-30T14:24:54Z](http://localhost:5000/collections/obs/items?f=html&filter=datetime%20AFTER%202001-10-30T14:24:54Z)
+
+#### Response:
+![after](https://user-images.githubusercontent.com/59408650/91684262-95ca0580-eb74-11ea-8f8d-1f3cc617e2e5.PNG)
+
+
+* Get all the features whose time value is during or after a time period such as **datetime DURING OR AFTER 2003-01-01T00:00:00Z/2005-01-01T00:00:00Z**
+
+#### Requested API:
+[http://localhost:5000/collections/obs/items?f=html&filter=datetime DURING OR AFTER 2003-01-01T00:00:00Z/2005-01-01T00:00:00Z](http://localhost:5000/collections/obs/items?f=html&filter=datetime%20DURING%20OR%20AFTER%202003-01-01T00:00:00Z/2005-01-01T00:00:00Z)
+
+#### Response:
+![during_after](https://user-images.githubusercontent.com/59408650/91684738-f1e15980-eb75-11ea-80f1-b09cd9f99a0a.PNG)
 
