@@ -1,6 +1,6 @@
 ## [Final Report GSoC 2020](https://github.com/FarheenB/pygeoapi/wiki/Final-Report-GSoC-2020)
 
-## [Example of CQL query filters on pygeoap](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)i
+## [Example of CQL query filters on pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
 
 ## [Steps to generate and execute CQL endpoints](https://github.com/FarheenB/pygeoapi/wiki/Steps-to-generate-and-execute-CQL-endpoints)
 
