@@ -4,9 +4,13 @@ The following examples will demonstrate the working of the implemented CQL exten
  
 
 ## Getting started
-***
 
 The collections used for project demonstration are observatories and lakes features from CSV and GeoJSON data providers respectively.
 The attribute tables of lakes and obs can be seen here:
 
+obs.csv
+![](https://drive.google.com/drive/u/0/folders/1ZgtMh2DCI8lQP9TC2Xo2KzDWwB4sZf7o)
 
+lakes.geojson
+https://drive.google.com/drive/u/0/folders/1ZgtMh2DCI8lQP9TC2Xo2KzDWwB4sZf7o
+https://drive.google.com/drive/u/0/folders/1ZgtMh2DCI8lQP9TC2Xo2KzDWwB4sZf7o
