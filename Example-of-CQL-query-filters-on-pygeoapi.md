@@ -122,5 +122,27 @@ _Comparison operators:_ **<, >, <=, >=, =, <>**
 ![ilike](https://user-images.githubusercontent.com/59408650/91676256-dae23d80-eb5c-11ea-85ca-de8f19e51de5.png)
 
 
+## List comparisons
+
+* If we want to extract only specific lakes whose name is in a given list, then we can use the IN operator specifying an attribute name as in **name IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=1000&filter=name IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')](http://localhost:5000/collections/lakes/items?limit=1000&filter=name%20IN%20(%27Lake%20Baikal%27,%27Lake%20Huron%27,%27Lake%20Onega%27,%27Lake%20Victoria%27))
+
+#### Response:
+![list](https://user-images.githubusercontent.com/59408650/91677621-e33c7780-eb60-11ea-83f7-ed2dbe0e1b0e.png)
+
+
+* If required to get all the lakes except the ones in list then **name NOT IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')** will serve our purpose.
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=1000&filter=name NOT IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')](http://localhost:5000/collections/lakes/items?limit=1000&filter=name%20NOT%20IN%20(%27Lake%20Baikal%27,%27Lake%20Huron%27,%27Lake%20Onega%27,%27Lake%20Victoria%27))
+
+#### Response:
+![not_in](https://user-images.githubusercontent.com/59408650/91677899-c05e9300-eb61-11ea-8209-645372c0e9ea.png)
+![not_in2](https://user-images.githubusercontent.com/59408650/91678020-0b78a600-eb62-11ea-8e65-785025076708.png)
+![not_in3](https://user-images.githubusercontent.com/59408650/91677988-f865d600-eb61-11ea-8cc1-7bfe98485f51.png)
+
+
 
 
