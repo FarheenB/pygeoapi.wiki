@@ -47,7 +47,7 @@ and keeping the default values of all the other parameters.
 **Response:**
 ![json_output2](https://user-images.githubusercontent.com/59408650/91709308-3124a000-eba0-11ea-8925-6eab67f1a87d.PNG)
 
-To overlay the response from API on a map, we can change the output format of the endpoint from JSON to HTML
+10. To overlay the response from API on a map, we can change the output format of the endpoint from JSON to HTML
 
 **Requested API:**
 [http://localhost:5000/collections/lakes/items?f=html&filter=WITHIN(geometry, POLYGON((-80.0 -80.0,-80.0 50,80.0 50,-80.0 -80.0))) AND id<>371](http://localhost:5000/collections/lakes/items?f=html&filter=WITHIN(geometry,%20POLYGON((-80.0%20-80.0,-80.0%2050,80.0%2050,-80.0%20-80.0)))%20AND%20id%3C%3E371)   
@@ -55,4 +55,35 @@ To overlay the response from API on a map, we can change the output format of th
 **Response:**
 ![response_html](https://user-images.githubusercontent.com/59408650/91710473-f1f74e80-eba1-11ea-9b50-d7a052dcfd94.PNG)
 
-For more such examples on CQL filter expressions and responses follow the page **[Example-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)**
+11. If any invalid CQL filter expression is provided then the API raises an exception and the response is as follows:
+
+**Requested API:**
+[http://localhost:5000/collections/obs/items?f=json&filter=INTERSECTION(geometry,POINT (-75 45))](http://localhost:5000/collections/obs/items?f=json&filter=INTERSECTION(geometry,POINT%20(-75%2045)))
+
+**Response:**
+![invalid1](https://user-images.githubusercontent.com/59408650/91734834-11ee3880-ebc9-11ea-9c1a-de89c00ffc27.png)
+
+
+**Requested API:**
+[http://localhost:5000/collections/obs/items?f=html&filter=id IN ['A','B']](http://localhost:5000/collections/obs/items?f=html&filter=id%20IN%20[%22A%22,%22B%22])
+
+**Response:**
+![invalid2](https://user-images.githubusercontent.com/59408650/91734845-14509280-ebc9-11ea-8db2-1943096c11fb.png)
+
+
+**Requested API:**
+[http://localhost:5000/collections/obs/items?f=html&filter=name@obs](http://localhost:5000/collections/obs/items?f=html&filter=name@obs)
+
+**Response:**
+![invalid3](https://user-images.githubusercontent.com/59408650/91734850-1581bf80-ebc9-11ea-95bb-0199e3ef811d.png)
+
+
+**Requested API:**
+[http://localhost:5000/collections/obs/items?f=html&filter=name LIKE 2](http://localhost:5000/collections/obs/items?f=html&filter=name%20LIKE%202)
+
+**Response:**
+![invalid4](https://user-images.githubusercontent.com/59408650/91734855-16b2ec80-ebc9-11ea-8bd8-172fdcf1b124.png)
+
+
+
+For more examples on different types of CQL filter expressions and responses follow to the page **[Examples-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)**
