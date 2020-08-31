@@ -8,7 +8,7 @@
 * Author - [Farheen Bano](https://wiki.osgeo.org/wiki/User:FarheenBano)
 * Mentor 1 - [Francesco Bartoli](https://wiki.osgeo.org/wiki/User:Francbartoli)
 * Mentor 2 - [Jorge Samuel Mendes de Jesus](https://wiki.osgeo.org/wiki/User:Jjesus)
-* Organization - [OSGeo,](https://www.osgeo.org/) [pygeoapi](https://pygeoapi.io/)pygeoapi
+* Organization - [OSGeo,](https://www.osgeo.org/) [pygeoapi](https://pygeoapi.io/)
 
 
 ### Abstract
