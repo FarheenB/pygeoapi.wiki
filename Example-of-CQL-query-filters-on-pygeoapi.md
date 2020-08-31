@@ -80,7 +80,7 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 
 Due to the implementation of CQL extension on pygeoapi, all the simple comparison operations are now supported on any number of feature collections.
 
-_Comparison operators:_ **<, >, <=, >=, =, <>**
+_The common comparison operators are:_ **<, >, <=, >=, =, <>**
 
 
 * To select a range of values the BETWEEN operator can be used like **id BETWEEN 20 AND 25**
@@ -146,9 +146,9 @@ _Comparison operators:_ **<, >, <=, >=, =, <>**
 
 ## Combination filters
 
-The CQL extension on pygeoapi is eligible to support the filters that are a combination of more than one simple query filters.
+The CQL extension on pygeoapi is eligible to support filters that are a combination of more than one simple query filters.
 
-_Logical operators:_ **AND, OR**
+_The logical operators are:_ **AND, OR**
 
 * To extract all the lakes whose id is less than 5 and name starts with 'Lake' then the combination of two filters can be formed as **id<5 AND name LIKE "Lake%"**
 
@@ -166,5 +166,40 @@ _Logical operators:_ **AND, OR**
 
 #### Response:
 ![combination](https://user-images.githubusercontent.com/59408650/91679261-68c22680-eb65-11ea-9fd1-5b8d4ce1d873.png)
+
+
+## Spatial filters
+
+* CQL provides a full set of geometric filter capabilities. Say, for example, if we want to display only the lakes that intersect the (-90,40,-60,45) bounding box. The filter will be **BBOX(the_geom, -90, 40, -60, 45)**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=BBOX(geometry, -90, 40, -60, 45)](http://localhost:5000/collections/lakes/items?f=html&filter=BBOX(geometry,%20-90,%2040,%20-60,%2045))
+
+#### Response:
+![bbox](https://user-images.githubusercontent.com/59408650/91679516-23eabf80-eb66-11ea-8f72-4770e28a71b4.PNG)
+
+
+* Conversely, we can select the states that do not intersect the bounding box with the filter: **DISJOINT(the_geom, POLYGON((-90 40, -90 45, -60 45, -60 40, -90 40)))**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom, POLYGON((-90 40, -90 45, -60 45, -60 40, -90 40))](http://localhost:5000/collections/lakes/items?f=html&filter=DISJOINT(the_geom,%20POLYGON((-90%2040,%20-90%2045,%20-60%2045,%20-60%2040,%20-90%2040)))
+
+#### Response:
+![disjoint](https://user-images.githubusercontent.com/59408650/91679744-c7d46b00-eb66-11ea-9cc9-edb7fdccd3e4.png)
+
+
+* If needed to extract the information of a lake that contains a particular geometry. Then **CONTAINS(geometry, POLYGON((108.58 54.19, 108.37 54.04, 108.48 53.94, 108.77 54.01, 108.77 54.11, 108.58 54.19)))** will return the feature that contains a polygon of specified coordinates.
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=CONTAINS(geometry, POLYGON((108.58 54.19, 108.37 54.04, 108.48 53.94, 108.77 54.01, 108.77 54.11, 108.58 54.19)))](http://localhost:5000/collections/lakes/items?f=html&filter=CONTAINS(geometry,%20POLYGON((108.58%2054.19,%20108.37%2054.04,%20108.48%2053.94,%20108.77%2054.01,%20108.77%2054.11,%20108.58%2054.19))))
+
+#### Response:
+![contains](https://user-images.githubusercontent.com/59408650/91680451-e6d3fc80-eb68-11ea-9a47-e1e70c26bc3b.png)
+
+
+_The full list of geometric predicates are:_ **EQUALS, DISJOINT, INTERSECTS, TOUCHES, CROSSES, WITHIN, CONTAINS, OVERLAPS, RELATE, DWITHIN, BEYOND**
+ 
+The CQL extension on pygeoapi supports all the above geometric predicates to perform spatial filters on any feature collections.
+
 
 
