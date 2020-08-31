@@ -61,7 +61,7 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 ![lakebaikal](https://user-images.githubusercontent.com/59408650/91674050-bb471700-eb54-11ea-9bc6-7f4d9f9f8ca9.PNG)
 
 
-* To filter lakes whose id is not equals to 0, than the filter **id<>0** will reponse with all the lake collections except one with id=0.
+* To filter lakes whose id is not equals to 0, than the filter **id<>0** will reponse with all the lake features except the one with id=0.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=100&filter=id<>0](http://localhost:5000/collections/lakes/items?limit=100&filter=id<>0)
@@ -79,12 +79,48 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 ![greaterthan](https://user-images.githubusercontent.com/59408650/91675210-2b579c00-eb59-11ea-9af4-00cfb72376f0.png)
 
 
-Due to the implementation of CQL extension on pygeoapi, it now supports all the following simple comparison operations on feature collections.
+Due to the implementation of CQL extension on pygeoapi, all the simple comparison operations are now supported on any number of feature collections.
 
-##### ** _Comparison operators:_ <, >, <=, >=, =, <>**
+** _Comparison operators:_ <, >, <=, >=, =, <>**
 
 
+* To select a range of values the BETWEEN operator can be used like **id BETWEEN 20 AND 25**
 
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=100&filter=http://localhost:5000/collections/lakes/items?limit=100&filter=id BETWEEN 20 AND 25](http://localhost:5000/collections/lakes/items?limit=100&filter=http://localhost:5000/collections/lakes/items?limit=100&filter=id BETWEEN 20 AND 25)
+
+#### Response:
+![between](https://user-images.githubusercontent.com/59408650/91675654-bbe2ac00-eb5a-11ea-921a-ee838c7f46ab.png)
+
+
+* If needed to filter out lake features with no `admin` then admin IS NULL will response with required lakes.
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL](http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL)
+
+#### Response:
+![is_null](https://user-images.githubusercontent.com/59408650/91675868-87232480-eb5b-11ea-8d42-8a7e930712d0.png)
+
+
+## String comparisons
+
+
+* In one of the above example we have already seen that comparison operators also support text values. For instance, to select only Lake Baikal, the filter was name='Lake Baikal'. But more general text/string comparisons can be made using the LIKE operator. name **NOT LIKE '%Lake%'** will extract all lakes that does not have 'Lake' anywhere in their name.
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%'](http://localhost:5000/collections/lakes/items?f=html&filter=name NOT LIKE '%Lake%')
+
+#### Response:
+![not_like](https://user-images.githubusercontent.com/59408650/91676088-4a0b6200-eb5c-11ea-878c-4a6a60062d5d.png)
+
+
+* Suppose we want to find all lakes whose name contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: name ILIKE '%great%'
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%"](http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%")
+
+#### Response:
+![ilike](https://user-images.githubusercontent.com/59408650/91676256-dae23d80-eb5c-11ea-85ca-de8f19e51de5.png)
 
 
 
