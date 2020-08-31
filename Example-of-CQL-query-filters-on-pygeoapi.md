@@ -92,7 +92,7 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 ![between](https://user-images.githubusercontent.com/59408650/91675654-bbe2ac00-eb5a-11ea-921a-ee838c7f46ab.png)
 
 
-* If needed to filter out lake features with no `admin` then admin IS NULL will response with required lakes.
+* If needed to filter out lake features with no `admin` then **admin IS NULL** will response with required lakes.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=1000&filter=admin IS NULL](http://localhost:5000/collections/lakes/items?limit=1000&filter=admin%20IS%20NULL)
@@ -113,7 +113,7 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 ![not_like](https://user-images.githubusercontent.com/59408650/91676088-4a0b6200-eb5c-11ea-878c-4a6a60062d5d.png)
 
 
-* Suppose we want to find all lakes whose name contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: name ILIKE '%great%'
+* Suppose we want to find all lakes whose name contains an 'great', regardless of letter case. We cannot use LIKE operator here as it is case sensitive. ILIKE operator can be used to ignore letter casing: **name ILIKE '%great%'**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&filter=name ILIKE "%great%"](http://localhost:5000/collections/lakes/items?f=html&filter=name%20ILIKE%20%22%great%%22)
@@ -121,6 +121,10 @@ _The common comparison operators are:_ **<, >, <=, >=, =, <>**
 #### Response:
 ![ilike](https://user-images.githubusercontent.com/59408650/91676256-dae23d80-eb5c-11ea-85ca-de8f19e51de5.png)
 
+_The comparison on strings can be performed with either of the following:_ **LIKE, NOT LIKE, ILIKE , NOT LIKE**
+
+The CQL extension on pygeoapi supports all the above specified formats for comparing strings.
+ 
 
 ## List comparisons
 
@@ -197,9 +201,27 @@ _The logical operators are:_ **AND, OR**
 ![contains](https://user-images.githubusercontent.com/59408650/91680451-e6d3fc80-eb68-11ea-9a47-e1e70c26bc3b.png)
 
 
+* But if needed to extract the information of lakes that are within a particular geometry. Then **WITHIN(geometry,POLYGON((-112.32 49.83, -94.21 49.83, -94.21 59.97, -112.32 59.97, -112.32 49.83)))** will return the features that are within a polygon of specified coordinates.
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&filter=WITHIN(geometry,POLYGON((-112.32 49.83, -94.21 49.83, -94.21 59.97, -112.32 59.97, -112.32 49.83)))](http://localhost:5000/collections/lakes/items?f=html&filter=WITHIN(geometry,POLYGON((-112.32%2049.83,%20-94.21%2049.83,%20-94.21%2059.97,%20-112.32%2059.97,%20-112.32%2049.83))))
+
+#### Response:
+![within](https://user-images.githubusercontent.com/59408650/91680925-82b23800-eb6a-11ea-87c4-d09ea85c56d3.PNG)
+
+
+* To filter all the lakes that lies beyond 10000 meters from a POINT(-85 75) but its id should be between 15 and 25. Then the query filter can be **BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
+
+#### Response:
+![beyond](https://user-images.githubusercontent.com/59408650/91681218-56e38200-eb6b-11ea-9151-f1d304e889ef.png)
+
+
 _The full list of geometric predicates are:_ **EQUALS, DISJOINT, INTERSECTS, TOUCHES, CROSSES, WITHIN, CONTAINS, OVERLAPS, RELATE, DWITHIN, BEYOND**
  
-The CQL extension on pygeoapi supports all the above geometric predicates to perform spatial filters on any feature collections.
+The CQL extension on pygeoapi supports all the above geometric predicates to perform spatial filters on any feature collection.
 
 
 
