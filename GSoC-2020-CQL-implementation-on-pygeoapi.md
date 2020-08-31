@@ -10,4 +10,4 @@
 
 ## [Weekly Report](https://wiki.osgeo.org/wiki/GSoC_2020_CQL_filter_implementation_on_pygeoapi)
 
-## [pygeoapi RTD on CQL filters](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html)
+## [RTD documentation on CQL filter extension](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html)
