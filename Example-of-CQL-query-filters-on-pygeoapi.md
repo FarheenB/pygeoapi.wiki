@@ -21,23 +21,45 @@ lakes.geojson
 
 ## Simple comparisons
 
-Let’s get started with the simple examples. In CQL comparisons are expressed using plain text. The filter **stn_id >= 35** will select observations that have stn_id greater than or equals to 35:
+Let’s get started with the simple examples. In CQL comparisons are expressed using plain text. The filter **stn_id >= 35** will filter the observations that have stn_id value greater than or equals to 35:
 
-The requested API: [http://localhost:5000/collections/obs/items?f=html&filter=stn_id>=35&filter-lang=cql-text](http://localhost:5000/collections/obs/items?f=html&filter=stn_id%3E=35&filter-lang=cql-text)
+#### Requested API:
+
+[http://localhost:5000/collections/obs/items?f=html&filter=stn_id>=35&filter-lang=cql-text](http://localhost:5000/collections/obs/items?f=html&filter=stn_id%3E=35&filter-lang=cql-text)
+
+#### Response:
 
 ![e](https://user-images.githubusercontent.com/59408650/91673743-327bab80-eb53-11ea-8259-e8e2a773c5ef.PNG)
 
 The filter **stn_id <= 604** will select observations that have stn_id less than or equals than 604:
 
-The requested API: [http://localhost:5000/collections/obs/items?f=html&filter=stn_id<=604&filter-lang=cql-text](http://localhost:5000/collections/obs/items?f=html&filter=stn_id%3C=604&filter-lang=cql-text)
+#### Requested API:
+
+[http://localhost:5000/collections/obs/items?f=html&filter=stn_id<=604&filter-lang=cql-text](http://localhost:5000/collections/obs/items?f=html&filter=stn_id%3C=604&filter-lang=cql-text)
+
+#### Response:
+
 ![le](https://user-images.githubusercontent.com/59408650/91673679-e0d32100-eb52-11ea-9d32-4a5a57701ca5.png)
 
-If you want to look for **Lake Baikal** on the map than the filter **name='Lake Baikal'** will fetch the details of Lake Baikal and display it location on the world's map.
+If you want to look for **Lake Baikal** on the map, than the filter **name='Lake Baikal'** will fetch the details of Lake Baikal and display its location on the world's map. 
 
 The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 
+#### Requested API:
+
 [http://localhost:5000/collections/lakes/items?f=html&filter=name='Lake Baikal'](http://localhost:5000/collections/lakes/items?f=html&filter=name=%27Lake%20Baikal%27)
 
+#### Response:
+
 ![lakebaikal](https://user-images.githubusercontent.com/59408650/91674050-bb471700-eb54-11ea-9bc6-7f4d9f9f8ca9.PNG)
+
+The implemented CQL extension of pygeoapi now supports all the following simple comparison operations on feature collections.
+
+* _Comparison operators:_ **<, >, <=, >=, =, <>**
+
+
+
+
+
 
 
