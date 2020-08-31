@@ -72,7 +72,7 @@ Deciding on what Object Oriented Programming strategy we will be using for CQL i
 A tutorial on how to use the added functionalities and detailed stepwise generation and evaluation of CQL endpoint can be seen in the following link. [**Steps**](https://github.com/FarheenB/pygeoapi/wiki/Steps-to-generate-and-execute-CQL-endpoints)
 
 #### Working example:
-The operations implemented for CQL extension on pygeoapi can be seen here. [**Example**](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
+The queries implemented for CQL extension on pygeoapi can be seen here. [**Example**](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
 
 #### Link to Repository: [pygeoapi openapi-cql-extension branch](https://github.com/FarheenB/pygeoapi/tree/openapi-cql-extension)
 _(Pull request waiting to be merged)_
