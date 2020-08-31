@@ -67,7 +67,7 @@ A tutorial on how to use the added functionalities and detailed stepwise generat
 #### Working example:
 The operations implemented for CQL extension on pygeoapi can be seen here. [**Example**](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
 
-#### Link to Repository: [pygeoapi](https://github.com/FarheenB/pygeoapi/tree/openapi-cql-extension)
+#### Link to Repository: [pygeoapi openapi-cql-extension branch](https://github.com/FarheenB/pygeoapi/tree/openapi-cql-extension)
 _(Pull request waiting to be merged)_
 
 #### Link to Project's OSGeo Wiki-page: [Wiki-Page Link](https://wiki.osgeo.org/wiki/GSoC_2020_CQL_filter_implementation_on_pygeoapi)
