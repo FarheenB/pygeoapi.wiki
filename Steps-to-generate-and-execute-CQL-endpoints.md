@@ -1,6 +1,6 @@
 # CQL implementation on pygeoapi
 
-pygeoapi is a Python server implementation of the OGC API suite of standards. The implementation of CQL is based on OGC API - Features - Part 3: Common Query Language document that defines the schema for a JSON document and exposes the set of properties or keys that may be used to construct CQL expressions for pygeoapi.
+pygeoapi is a Python server implementation of the OGC API suite of standards. The implementation of CQL is based on [OGC API - Features - Part 3: Common Query Language](http://docs.opengeospatial.org/DRAFTS/19-079.html) document that defines the schema for a JSON document and exposes the set of properties or keys that may be used to construct CQL expressions for pygeoapi.
 
 1. Install and run **pygeoapi** on localhost following the steps specified [here](https://pygeoapi.io/)
 
@@ -17,7 +17,7 @@ _pygeoapi currently supports two collections **obs** and **lakes** from CSV and 
 
 We can change the parameter values of any collection item to generate an API endpoint
 
-4. Click on **Try it out ** to give the parameters value
+4. Click on **Try it out** to give the parameters value
 
 ![swagger1](https://user-images.githubusercontent.com/59408650/91705755-05eb8200-eb9b-11ea-8a25-3ecbe5aa5102.png)
 
@@ -55,4 +55,4 @@ To overlay the response from API on a map, we can change the output format of th
 **Response:**
 ![response_html](https://user-images.githubusercontent.com/59408650/91710473-f1f74e80-eba1-11ea-9b50-d7a052dcfd94.PNG)
 
-For more such examples on CQL filter expressions and responses follow the page **[Example-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi) **
+For more such examples on CQL filter expressions and responses follow the page **[Example-of-CQL-query-filters-on-pygeoapi](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)**
