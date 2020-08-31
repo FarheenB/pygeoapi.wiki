@@ -174,7 +174,7 @@ _The logical operators are:_ **AND, OR**
 
 ## Spatial filters
 
-* CQL provides a full set of geometric filter capabilities. Say, for example, if we want to display only the lakes that intersect the (-90,40,-60,45) bounding box. The filter will be **BBOX(the_geom, -90, 40, -60, 45)**
+* CQL provides a full set of geometric filter capabilities. Say, for example, if we want to display only the lakes that intersect the (-90,40,-60,45) bounding box. The filter will be **BBOX(geometry, -90, 40, -60, 45)**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&filter=BBOX(geometry, -90, 40, -60, 45)](http://localhost:5000/collections/lakes/items?f=html&filter=BBOX(geometry,%20-90,%2040,%20-60,%2045))
@@ -210,7 +210,7 @@ _The logical operators are:_ **AND, OR**
 ![within](https://user-images.githubusercontent.com/59408650/91680925-82b23800-eb6a-11ea-87c4-d09ea85c56d3.PNG)
 
 
-* To filter all the lakes that lies beyond 10000 meters from a POINT(-85 75) but its id should be between 15 and 25. Then the query filter can be **BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+* To filter all the lakes that lies beyond 10000 meters from a location (-85 75) but its id should be between 15 and 25. Then the query filter can be **BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=BEYOND(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
@@ -219,7 +219,7 @@ _The logical operators are:_ **AND, OR**
 ![beyond](https://user-images.githubusercontent.com/59408650/91681218-56e38200-eb6b-11ea-9151-f1d304e889ef.png)
 
 
-* But if to filter all the lakes that lies within 10000 meters from a POINT(-85 75) but its id should be between 15 and 25. Then the query filter can be **DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
+* But if to filter all the lakes that lies within 10000 meters from a location (-85 75) but its id should be between 15 and 25. Then the query filter can be **DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25**
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85 75),10000,meters) AND id BETWEEN 15 AND 25](http://localhost:5000/collections/lakes/items?f=html&limit=5&filter=DWITHIN(geometry,POINT(-85%2075),10000,meters)%20AND%20id%20BETWEEN%2015%20AND%2025)
