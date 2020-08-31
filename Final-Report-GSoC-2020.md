@@ -67,15 +67,16 @@ There are endless possibilities that can be done with CQL query filters. The CQL
 
 
 #### Working Steps:
-A tutorial on how to use the added functionalities and detailed stepwise generation and evaluation of CQL endpoint can be seen in the following link. [Steps](https://github.com/FarheenB/pygeoapi/wiki/Steps-to-generate-and-execute-CQL-endpoints)
+A tutorial on how to use the added functionalities and detailed stepwise generation and evaluation of CQL endpoint can be seen in the following link. [**Steps**](https://github.com/FarheenB/pygeoapi/wiki/Steps-to-generate-and-execute-CQL-endpoints)
 
-#### Working example: The operations implemented for CQL extension on pygeoapi can be seen here. [Example](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
+#### Working example:
+The operations implemented for CQL extension on pygeoapi can be seen here. [**Example**](https://github.com/FarheenB/pygeoapi/wiki/Example-of-CQL-query-filters-on-pygeoapi)
 
 #### Link to Repository: [pygeoapi](https://github.com/FarheenB/pygeoapi/tree/openapi-cql-extension)
 _(Pull request waiting to be merged)_
 
 #### Link to Project's OSGeo Wiki-page: [Wiki-Page Link](https://wiki.osgeo.org/wiki/GSoC_2020_CQL_filter_implementation_on_pygeoapi)
 
-#### RTD documentation of CQL extension: [RTD on CQL filters](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html pygeoapi)
+#### RTD documentation of CQL extension: [RTD](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html)
 
 #### All links related to the project [Git Wiki](https://github.com/FarheenB/pygeoapi/wiki/GSoC-2020-CQL-implementation-on-pygeoapi)
