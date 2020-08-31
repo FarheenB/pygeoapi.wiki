@@ -133,7 +133,7 @@ _Comparison operators:_ **<, >, <=, >=, =, <>**
 ![list](https://user-images.githubusercontent.com/59408650/91677621-e33c7780-eb60-11ea-83f7-ed2dbe0e1b0e.png)
 
 
-* If required to get all the lakes except the ones in list then **name NOT IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')** will serve our purpose.
+* If the requirement is to get all the lakes from the collection except the ones specified in the list then **name NOT IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')** will serve our purpose.
 
 #### Requested API:
 [http://localhost:5000/collections/lakes/items?limit=1000&filter=name NOT IN ('Lake Baikal','Lake Huron','Lake Onega','Lake Victoria')](http://localhost:5000/collections/lakes/items?limit=1000&filter=name%20NOT%20IN%20(%27Lake%20Baikal%27,%27Lake%20Huron%27,%27Lake%20Onega%27,%27Lake%20Victoria%27))
@@ -144,5 +144,27 @@ _Comparison operators:_ **<, >, <=, >=, =, <>**
 ![not_in3](https://user-images.githubusercontent.com/59408650/91677988-f865d600-eb61-11ea-8cc1-7bfe98485f51.png)
 
 
+## Combination filters
+
+The CQL extension on pygeoapi is eligible to support the filters that are a combination of more than one simple query filters.
+
+_Logical operators:_ **AND, OR**
+
+* To extract all the lakes whose id is less than 5 and name starts with 'Lake' then the combination of two filters can be formed as **id<5 AND name LIKE "Lake%"**
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=100&filter=id<5 AND name LIKE "Lake%"](http://localhost:5000/collections/lakes/items?limit=100&filter=id%3C5%20AND%20name%20LIKE%20%22Lake%%22)
+
+#### Response:
+![and](https://user-images.githubusercontent.com/59408650/91678987-a1adcb80-eb64-11ea-9354-3ce2ff1fc415.png)
+
+
+* Furthermore, if a lake has an admin and its id is greater than 5 or its name contains 'lake' string irrespective of letter case, then the complex CQL filter query will be like: **admin IS NOT NULL AND id>5 OR name ILIKE "%lake% **
+
+#### Requested API:
+[http://localhost:5000/collections/lakes/items?limit=100&filter=admin IS NOT NULL AND id>5 OR name ILIKE "%lake%"](http://localhost:5000/collections/lakes/items?limit=100&filter=admin%20IS%20NOT%20NULL%20AND%20id%3E5%20OR%20name%20ILIKE%20%22%lake%%22)
+
+#### Response:
+![combination](https://user-images.githubusercontent.com/59408650/91679261-68c22680-eb65-11ea-9fd1-5b8d4ce1d873.png)
 
 
