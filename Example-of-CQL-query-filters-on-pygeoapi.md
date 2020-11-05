@@ -53,7 +53,7 @@ The requested API to GeoJSON Data provider for filtering Lake Baikal should be:
 
 #### Requested API:
 
-[http://localhost:5000/collections/lakes/items?f=html&filter=name='Lake Baikal'](http://localhost:5000/collections/lakes/items?f=html&filter=name=%27Lake%20Baikal%27)
+[http://localhost:5000/collections/lakes/items?f=html&filter-lang=cql-text&filter=name='Lake Baikal'](http://localhost:5000/collections/lakes/items?f=html&filter-lang=cql-text&filter=name=%27Lake%20Baikal%27)
 
 #### Response:
 
