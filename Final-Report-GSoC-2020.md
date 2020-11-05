@@ -79,6 +79,6 @@ _(Pull request waiting to be merged)_
 
 #### Link to Project's OSGeo Wiki-page: [Wiki-Page Link](https://wiki.osgeo.org/wiki/GSoC_2020_CQL_filter_implementation_on_pygeoapi)
 
-#### RTD documentation of CQL extension: [RTD](https://pygeoapi-cql-filters.readthedocs.io/en/latest/configuration.html)
+#### RTD documentation of CQL extension: [RTD](https://pygeoapi-cql-filters.readthedocs.io/en/latest/cql-filter.html)
 
 #### All links related to the project [Git Wiki](https://github.com/FarheenB/pygeoapi/wiki/GSoC-2020-CQL-implementation-on-pygeoapi)
